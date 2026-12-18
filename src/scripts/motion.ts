@@ -55,21 +55,22 @@ async function init() {
       .to('[data-menu-collage]', { autoAlpha: 0, x: -80 }, 0)
       .fromTo('[data-menu-big]', { autoAlpha: 1, clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, 0);
 
-    /* ROOMS — state 2: the photo keeps its size and just slides down beside the room list (no full bleed) */
+    /* ROOMS — state 2: the photo opens out (full width, down to the block bottom, shade + list on top),
+       but its top edge only slides down to just under the viewport top instead of reaching the block top */
     const rooms = $('[data-rooms]');
     const media = $('[data-room-media]');
     const frame = $('[data-room-frame]');
-    // how far the photo travels: until its top sits just under the viewport top while the block is pinned,
-    // never past the room left under it at the bottom of the block
-    const slide = () => {
+    const geo = () => {
       const s = rooms.getBoundingClientRect(), m = media.getBoundingClientRect();
       const hiddenAbove = Math.max(0, s.height - innerHeight); // part of the block above the screen while pinned
-      const want = hiddenAbove + 96 - (m.top - s.top);
-      const room = s.bottom - m.bottom - 40;
-      return Math.max(0, Math.min(want, room));
+      const top = Math.max(0, hiddenAbove + 96 - (m.top - s.top));
+      return { top, left: s.left - m.left, right: m.right - s.right, bottom: m.bottom - s.bottom };
     };
     scene(rooms)
-      .to([frame, '[data-badge]'], { y: () => slide(), duration: 1 }, 0)
+      .eventCallback('onUpdate', function (this: gsap.core.Timeline) { rooms.classList.toggle('is-open', this.progress() > 0.35); })
+      .to(frame, { top: () => geo().top, left: () => geo().left, right: () => geo().right, bottom: () => geo().bottom, duration: 1 }, 0)
+      .to('[data-badge]', { y: () => geo().top, duration: 1 }, 0)
+      .to('[data-room-shade]', { autoAlpha: 1 }, 0.3)
       .to('[data-room-caption]', { autoAlpha: 0, duration: 0.3 }, 0);
 
     /* INSTAGRAM — columns drift apart while scrolling through */
