@@ -232,7 +232,7 @@ dialog[open] { animation: dlg 0.5s var(--ease); }
 
 /* ---------- Instagram ---------- */
 .ig { background: var(--color-surface); }
-.ig-head { display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-bottom: clamp(56px, 6vw, 104px); }
+.ig-head { display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-bottom: clamp(40px, 4vw, 72px); }
 .ig { overflow: hidden; }
 .ig-gallery { position: relative; margin-right: calc(-1 * var(--pad)); }
 .ig-track { display: flex; gap: clamp(16px, 1.6vw, 32px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding-right: var(--pad); outline: none; }
