@@ -66,12 +66,33 @@ async function init() {
       const top = Math.max(0, hiddenAbove + 96 - (m.top - s.top));
       return { top, left: s.left - m.left, right: m.right - s.right, bottom: m.bottom - s.bottom };
     };
+    const left = () => {
+      const s = rooms.getBoundingClientRect();
+      const t = $('[data-rooms-title]').getBoundingClientRect();
+      const tabs = $('.room-tabs').getBoundingClientRect();
+      const pager = $('.room-pager').getBoundingClientRect();
+      const blockTop = Math.min(0, innerHeight - s.height); // block top on screen while pinned
+      const topGap = Math.max(40, innerHeight * 0.05);
+      const gap = Math.max(40, innerHeight * 0.055);
+      const restH = pager.bottom - tabs.top;
+      // scale the title so title + list + text + pager all fit on screen (never above 0.6)
+      const sc = Math.max(0.34, Math.min(0.6, (innerHeight - 40 - topGap - gap - restH) / t.height));
+      const ty = topGap - (blockTop + t.top - s.top);
+      const titleBottom = topGap + t.height * sc;
+      let dy = titleBottom + gap - (blockTop + tabs.top - s.top);
+      dy = Math.min(dy, innerHeight - 32 - (blockTop + pager.bottom - s.top));
+      return { sc, ty, dy: Math.max(0, dy) };
+    };
     scene(rooms)
       .eventCallback('onUpdate', function (this: gsap.core.Timeline) { rooms.classList.toggle('is-open', this.progress() > 0.35); })
       .to(frame, { top: () => geo().top, left: () => geo().left, right: () => geo().right, bottom: () => geo().bottom, duration: 1 }, 0)
       .to('[data-badge]', { y: () => geo().top, duration: 1 }, 0)
       .to('[data-room-shade]', { autoAlpha: 1 }, 0.3)
-      .to('[data-room-caption]', { autoAlpha: 0, duration: 0.3 }, 0);
+      .to('[data-room-caption]', { autoAlpha: 0, duration: 0.3 }, 0)
+      // left column: the title shrinks (same line breaks, it is only scaled) and comes fully into view,
+      // the room list, text and pager move down under it
+      .to('[data-rooms-title]', { scale: () => left().sc, y: () => left().ty, transformOrigin: '0% 0%', duration: 1 }, 0)
+      .to('[data-rooms-rest]', { y: () => left().dy, duration: 1 }, 0);
 
     /* INSTAGRAM — columns drift apart while scrolling through */
     const ys = [0, -140, 60, -220];
