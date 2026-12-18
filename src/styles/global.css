@@ -278,12 +278,15 @@ dialog[open] { animation: dlg 0.5s var(--ease); }
 
 /* ---------- Footer ---------- */
 .footer { border-top: 1px solid var(--color-line); padding: clamp(80px, 10vh, 140px) var(--pad) 36px; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(40px, 6vh, 96px); }
-.footer-navs { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: clamp(80px, 12vw, 260px); align-items: start; }
+.footer-navs { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: clamp(40px, 9vw, 200px); align-items: start; }
 .footer-bottom { margin-top: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 64px; align-items: end; }
-.footer-nav { display: flex; flex-direction: column; align-items: flex-start; }
-.footer-nav a { display: flex; align-items: center; font-family: var(--font-display); font-size: clamp(28px, min(2.8vw, 5.4vh), 54px); line-height: 1.18; color: var(--color-ivory); transition: color 0.3s; }
+.footer-nav { display: flex; flex-direction: column; align-items: flex-start; font-size: clamp(28px, min(2.8vw, 5.4vh), 54px); padding-right: 1.4em; }
+.footer-nav a { display: flex; align-items: center; font-family: var(--font-display); font-size: inherit; line-height: 1.18; color: var(--color-ivory); transition: color 0.3s; }
 .footer-nav a:hover { color: rgb(237 230 218 / 0.7); }
-.footer-nav a:hover .row-arr, .footer-nav a:focus-visible .row-arr { width: 1.1em; margin-right: 0.3em; opacity: 1; transform: none; }
+.footer-nav a { position: relative; transition: color 0.3s, transform 0.5s var(--ease); }
+.footer-nav a .row-arr { position: absolute; right: 100%; width: 1.1em; margin-right: 0.3em; }
+.footer-nav a:hover, .footer-nav a:focus-visible { transform: translateX(1.4em); }
+.footer-nav a:hover .row-arr, .footer-nav a:focus-visible .row-arr { opacity: 1; transform: none; }
 .footer-info { display: grid; gap: 28px; font-size: 16px; line-height: 1.6; text-align: right; }
 .footer-info p { margin: 0; }
 .footer-info a:hover { opacity: 0.7; }
