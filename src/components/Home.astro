@@ -238,7 +238,6 @@ const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, forma
       <div class="map-wrap" data-map data-mapdata="/map-data.geojson" data-worker="/maplibre-gl-worker.mjs">
         <Image class="map-static" src={mapFlat} alt="Mapa okolia reštaurácie" widths={[620, 1240]} sizes="(max-width: 1023px) 100vw, 55vw" loading="lazy" />
         <div class="map-gl" data-map-gl></div>
-        <span class="map-hint">{t.contact.mapHint}</span>
       </div>
       <p class="map-credit">© OpenMapTiles · © OpenStreetMap contributors</p>
     </div>

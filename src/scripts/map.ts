@@ -1,9 +1,10 @@
-// Contact map. Flat, dark, top-down; on hover it tilts and buildings rise like a relief maquette.
-// Desktop with a mouse only, loaded lazily when the map scrolls into view. Mobile keeps the static image.
+// Contact map. Flat, dark, top-down; driven by scroll it tilts and buildings rise like a relief maquette.
+// Starts once most of the map is on screen and reaches the raised state when the map is centred in the viewport.
+// Desktop only (any pointer, touch laptops included), loaded lazily near the viewport. Mobile keeps the static image.
 import { shared } from '../i18n/content';
 
 const wrap = document.querySelector<HTMLElement>('[data-map]');
-const DESKTOP = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
+const DESKTOP = '(min-width: 1024px)';
 
 if (wrap && matchMedia(DESKTOP).matches) {
   const io = new IntersectionObserver((entries) => {
@@ -19,7 +20,6 @@ async function init(wrap: HTMLElement) {
   const maplibregl = ((mod as any).Map ? mod : (mod as any).default) as typeof import('maplibre-gl');
   // the worker ships as a self-contained file in public/ (copied from maplibre-gl/dist, keep in step with the package version)
   maplibregl.setWorkerUrl(new URL(wrap.dataset.worker!, location.href).href);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const center = shared.lngLat;
 
   const map = new maplibregl.Map({
@@ -60,25 +60,26 @@ async function init(wrap: HTMLElement) {
   pin.innerHTML = `<span><img alt="Da Andrea" src="${document.querySelector<HTMLImageElement>('.logo img')?.src ?? ''}"><i></i></span>`;
   new maplibregl.Marker({ element: pin, anchor: 'bottom' }).setLngLat(mid).addTo(map);
 
-  // k = 0 (flat) … 1 (maquette)
-  let k = 0, raf = 0;
-  const setK = (v: number) => {
-    k = v;
+  // k = 0 (flat) … 1 (maquette), from scroll position
+  const setK = (k: number) => {
     map.setPaintProperty('buildings', 'fill-extrusion-height', ['*', ['coalesce', ['get', 'render_height'], 8], k]);
     map.setPaintProperty('home', 'fill-extrusion-height', 14 * k);
+    map.jumpTo({ pitch: 55 * k, bearing: -18 - 20 * k, zoom: 16.6 + 0.3 * k });
+    wrap.classList.toggle('is-up', k > 0.8);
   };
-  const animate = (to: number) => {
-    cancelAnimationFrame(raf);
-    const from = k, t0 = performance.now(), dur = reduce ? 1 : 1100;
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - t0) / dur);
-      const e = 1 - Math.pow(1 - p, 3);
-      setK(from + (to - from) * e);
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    map.easeTo({ pitch: to ? 55 : 0, bearing: to ? -38 : -18, zoom: to ? 16.9 : 16.6, duration: dur });
+  const progress = () => {
+    const r = wrap.getBoundingClientRect(), vh = innerHeight;
+    const start = vh - r.height * 0.6;            // ~60 % of the map visible
+    const end = Math.min(start - 1, (vh - r.height) / 2); // map centred on screen
+    const p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
+    return p * p * (3 - 2 * p);                   // smoothstep
   };
-  wrap.addEventListener('mouseenter', () => { wrap.classList.add('is-up'); animate(1); });
-  wrap.addEventListener('mouseleave', () => { wrap.classList.remove('is-up'); animate(0); });
+  let last = -1, raf = 0;
+  const update = () => {
+    raf = 0;
+    const k = Math.round(progress() * 1000) / 1000;
+    if (k !== last) { last = k; setK(k); }
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+  map.on('load', () => { update(); addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); });
 }

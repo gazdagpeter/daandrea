@@ -260,8 +260,6 @@ dialog[open] { animation: dlg 0.5s var(--ease); }
 .map-gl { opacity: 0; transition: opacity 0.8s; }
 .map-wrap.gl-ready .map-gl { opacity: 1; }
 .map-wrap.gl-ready .map-static { opacity: 0; }
-.map-hint { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); font-size: 11px; font-style: italic; color: var(--color-stone); pointer-events: none; transition: opacity 0.5s; }
-.map-wrap.is-up .map-hint { opacity: 0; }
 .map-logo { pointer-events: none; }
 .map-logo span { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: 34px; opacity: 0; transform: translateY(16px); transition: opacity 0.6s var(--ease), transform 0.9s var(--ease); }
 .map-logo img { width: 104px; height: auto; filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.6)); }
