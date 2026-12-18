@@ -1,0 +1,60 @@
+// Small UI behaviours that work everywhere (desktop + mobile), no animation library needed.
+
+const header = document.querySelector<HTMLElement>('[data-header]');
+const onScroll = () => header?.classList.toggle('is-solid', window.scrollY > 40);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// Mobile nav
+const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+toggle?.addEventListener('click', () => {
+  const open = header!.classList.toggle('nav-open');
+  toggle.setAttribute('aria-expanded', String(open));
+});
+header?.querySelectorAll('nav a').forEach((a) =>
+  a.addEventListener('click', () => {
+    header.classList.remove('nav-open');
+    toggle?.setAttribute('aria-expanded', 'false');
+  }),
+);
+
+// Dialogs: tasting menu + award lightbox
+document.querySelectorAll<HTMLElement>('[data-open]').forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    const dlg = document.querySelector<HTMLDialogElement>(`[data-dialog="${btn.dataset.open}"]`);
+    if (!dlg) return;
+    e.preventDefault();
+    dlg.showModal();
+  });
+});
+document.querySelectorAll<HTMLDialogElement>('dialog').forEach((dlg) => {
+  dlg.querySelector('[data-close]')?.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+});
+
+// Menu rows swap the big dish photo (visible in the menu's scrolled state)
+const bigImgs = document.querySelectorAll<HTMLImageElement>('[data-menu-big] img');
+document.querySelectorAll<HTMLElement>('[data-food-key]').forEach((row) => {
+  const show = () => bigImgs.forEach((img) => (img.style.opacity = img.dataset.food === row.dataset.foodKey ? '1' : '0'));
+  row.addEventListener('mouseenter', show);
+  row.addEventListener('focus', show);
+});
+
+// Rooms selector
+const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-room]')];
+const roomImgs = [...document.querySelectorAll<HTMLElement>('[data-room-img]')];
+const roomText = document.querySelector<HTMLElement>('[data-room-text]');
+const roomCap = document.querySelector<HTMLElement>('[data-room-caption]');
+const roomBar = document.querySelector<HTMLElement>('[data-room-bar]');
+let current = 0;
+const selectRoom = (i: number) => {
+  current = (i + tabs.length) % tabs.length;
+  tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === current)));
+  roomImgs.forEach((img, k) => img.classList.toggle('on', k === current));
+  const tab = tabs[current];
+  if (roomText) roomText.textContent = tab.dataset.text ?? '';
+  if (roomCap) roomCap.textContent = tab.dataset.caption ?? '';
+  if (roomBar) roomBar.style.transform = `translateX(${current * 100}%)`;
+};
+tabs.forEach((t, i) => t.addEventListener('click', () => selectRoom(i)));
+document.querySelector('[data-room-next]')?.addEventListener('click', () => selectRoom(current + 1));

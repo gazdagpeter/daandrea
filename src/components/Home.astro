@@ -1,0 +1,293 @@
+---
+import { Image } from 'astro:assets';
+import { content, shared, langs, path, type Lang } from '../i18n/content';
+
+import chef from '../assets/img/hero-chef.jpg';
+import polievka from '../assets/img/food-polievka.jpg';
+import diavola from '../assets/img/food-pizza-diavola.jpg';
+import dezert from '../assets/img/food-dezert.jpg';
+import bufala from '../assets/img/food-pizza-bufala.jpg';
+import salat from '../assets/img/food-salat.jpg';
+import burrata from '../assets/img/food-burrata.png';
+import cestoviny from '../assets/img/food-cestoviny.png';
+import telikert from '../assets/img/room-telikert.jpg';
+import korterem from '../assets/img/room-korterem.jpg';
+import terasz from '../assets/img/room-terasz.jpg';
+import korteremEste from '../assets/img/room-korterem-este.jpg';
+import lounge from '../assets/img/lounge.jpg';
+import vchod from '../assets/img/vchod.jpg';
+import bar from '../assets/img/bar.jpg';
+import award from '../assets/img/award-50.jpg';
+import mapFlat from '../assets/img/map-flat.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+
+const food = { polievka, diavola, dezert, bufala, salat } as const;
+const rooms = { telikert, korterem, terasz } as const;
+const igCols = [
+  [{ img: korterem, ratio: '3/4.3' }, { img: korteremEste, ratio: '4/2.4' }],
+  [{ img: burrata, ratio: '1/1' }, { img: diavola, ratio: '4/2.8', pos: '50% 50%' }],
+  [{ img: lounge, ratio: '1/1' }, { img: vchod, ratio: '4/2.8' }],
+  [{ img: bar, ratio: '4/5' }],
+];
+const arrow = '→';
+---
+
+<header class="site-header" data-header>
+  <a class="logo" href={path(lang)} aria-label="Da Andrea"><img src="/logo.svg" alt="Da Andrea" width="264" height="120" /></a>
+  <nav aria-label="Main">
+    <a href="#menu">{t.nav.menu}</a>
+    <a href="#priestory">{t.nav.rooms}</a>
+    <a href="#ocenenia">{t.nav.awards}</a>
+    <a href="#instagram">{t.nav.instagram}</a>
+    <a href="#kontakt">{t.nav.contact}</a>
+  </nav>
+  <div class="header-right">
+    <div class="langs">
+      {langs.map((l) => <a href={path(l)} hreflang={l} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}</a>)}
+    </div>
+    <a class="btn btn-outline" href={t.reserveUrl}>{t.nav.reserve} <span class="arr">{arrow}</span></a>
+  </div>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" data-nav-toggle><i></i><i></i></button>
+</header>
+
+<main>
+  <!-- HERO: state 1 = centered chef + split title; state 2 = chef's message as a big quote -->
+  <section class="hero grain pin-block" id="top" data-hero>
+    <div class="hero-stage">
+      <div class="hero-chef" data-hero-chef>
+        <Image src={chef} alt="Andrea Ena" widths={[640, 960, 1284]} sizes="(max-width: 1023px) 100vw, 52vw" loading="eager" fetchpriority="high" />
+      </div>
+      <h1 class="display d-xxl hero-da" data-hero-da>Da</h1>
+      <p class="display d-xxl hero-andrea" aria-hidden="true" data-hero-andrea>Andrea</p>
+      <p class="body-l hero-sub" data-hero-sub>{t.hero.subtitle}</p>
+      <div class="hero-cta" data-hero-cta>
+        <div class="hero-call"><small>{t.hero.call}</small><a href={shared.phoneHref}>{shared.phone}</a></div>
+        <a class="btn btn-primary" href={t.reserveUrl}>{t.hero.reserve} <span class="arr">{arrow}</span></a>
+      </div>
+      <div class="hero-scroll label" data-hero-scroll>{t.hero.scroll}<i></i></div>
+      <figure class="hero-quote" data-hero-quote>
+        <blockquote>„{t.hero.message}”</blockquote>
+        <figcaption>— {t.hero.signature}</figcaption>
+        <div class="hero-cta-inline">
+          <div class="hero-call" style="text-align:left"><small>{t.hero.call}</small><a href={shared.phoneHref}>{shared.phone}</a></div>
+          <a class="btn btn-primary" href={t.reserveUrl}>{t.hero.reserve} <span class="arr">{arrow}</span></a>
+        </div>
+      </figure>
+      <div class="state-dots" aria-hidden="true"><i class="on" data-dot="0"></i><i data-dot="1"></i></div>
+    </div>
+  </section>
+
+  <aside class="banner">
+    <span class="label">{t.banner.label}</span>
+    <p>{t.banner.text}</p>
+    <a class="label" href={shared.giftUrl}>{t.banner.cta} <span class="arr">{arrow}</span></a>
+  </aside>
+
+  <!-- MENU: state 1 = collage + list; state 2 = big dish photo bleeds in from the left, list follows the hover -->
+  <section class="section menu pin-block" id="menu" data-menu>
+    <div class="menu-big" data-menu-big aria-hidden="true">
+      {Object.entries(food).map(([k, img]) => (
+        <Image src={img} alt="" widths={[720, 1440]} sizes="50vw" data-food={k} style={k === 'diavola' ? 'opacity:1' : 'opacity:0'} />
+      ))}
+      <figcaption>{t.menu.bigCaption}</figcaption>
+    </div>
+    <div class="menu-head" data-menu-head>
+      <h2 class="display d-xl">{t.menu.title}</h2>
+      <p class="body-l stone">{t.menu.intro}</p>
+    </div>
+    <div class="menu-body">
+      <div class="collage" data-menu-collage>
+        <figure class="c1"><Image src={bufala} alt="Pizza" widths={[600, 1100]} sizes="(max-width: 1023px) 70vw, 36vw" /></figure>
+        <figure class="c2"><Image src={burrata} alt="Burrata" /></figure>
+        <figure class="c3"><Image src={cestoviny} alt="Pasta" /></figure>
+      </div>
+      <div data-menu-listwrap>
+        <ul class="menu-list">
+          {t.menu.items.map((it) => (
+            <li>
+              {'tasting' in it && it.tasting ? (
+                <button class="menu-row" data-food-key={it.img} data-open="tasting">
+                  <span class="display">{it.title}</span>
+                  <span class="meta"><span class="label">{it.meta}</span><span class="arr">{arrow}</span></span>
+                </button>
+              ) : (
+                <a class="menu-row" href={it.href} target={it.href.startsWith('http') || it.href.endsWith('.pdf') ? '_blank' : undefined} rel="noopener" data-food-key={it.img}>
+                  <span class="display">{it.title}</span>
+                  <span class="meta"><span class="label">{it.meta}</span><span class="arr">{arrow}</span></span>
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p class="body-s menu-note">{t.menu.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="degustacia" data-dialog="tasting" aria-labelledby="tasting-title">
+    <button class="dlg-close" data-close aria-label={t.menu.close}>×</button>
+    <div class="tasting">
+      <div class="tasting-img"><Image src={salat} alt="" widths={[600]} sizes="40vw" /></div>
+      <div class="tasting-body">
+        <h3 id="tasting-title" class="display d-l">{t.menu.tastingTitle}</h3>
+        <ul class="tasting-list">
+          {t.menu.tasting.map((m) => (
+            <li>
+              <div><div class="display d-m">{m.name}</div><div class="body-s stone">{m.dishes}</div></div>
+              <div class="price">{m.price}<small>{t.menu.tastingWine} {m.wine}</small></div>
+            </li>
+          ))}
+        </ul>
+        <a class="btn btn-primary" href={t.reserveUrl}>{t.menu.tastingCta} <span class="arr">{arrow}</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ROOMS: state 1 = framed photo + selector; state 2 = photo opens to full bleed, selector sits on it -->
+  <section class="section rooms pin-block" id="priestory" data-rooms>
+    <div class="rooms-grid">
+      <div class="rooms-side">
+        <h2 class="display d-xl rooms-title" data-rooms-title>{t.rooms.title}</h2>
+        <ul class="room-tabs" role="tablist">
+          {t.rooms.list.map((r, i) => (
+            <li><button class="room-tab" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-room={i} data-text={r.text} data-caption={r.caption}>{r.name}</button></li>
+          ))}
+        </ul>
+        <p class="body-m room-text" data-room-text aria-live="polite">{t.rooms.list[0].text}</p>
+        <div class="room-pager label">
+          <i><b data-room-bar style={`width:${100 / t.rooms.list.length}%;transition:transform .6s var(--ease)`}></b></i>
+          <button data-room-next aria-label="Next">{arrow}</button>
+        </div>
+      </div>
+      <div class="room-media" data-room-media>
+        <div class="room-frame" data-room-frame>
+          {t.rooms.list.map((r, i) => (
+            <Image src={rooms[r.img]} alt={r.caption} widths={[800, 1400, 2000]} sizes="(max-width: 1023px) 100vw, 60vw" class={i === 0 ? 'on' : ''} data-room-img={i} />
+          ))}
+          <div class="room-shade" data-room-shade></div>
+        </div>
+        <a class="badge360" href={shared.tour} target="_blank" rel="noopener" data-badge>
+          <span class="display">360°</span>
+          <span class="label">{t.rooms.tour[0]}<br />{t.rooms.tour[1]}</span>
+        </a>
+        <p class="room-caption" data-room-caption>{t.rooms.list[0].caption}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS: wall-flake motif, subtly animated; state 2 = diploma moves to centre, pillars stack on the right -->
+  <section class="section awards grain pin-block" id="ocenenia" data-awards>
+    <div class="flakes" aria-hidden="true"></div>
+    <div class="awards-inner">
+      <div class="awards-a" data-awards-a>
+        <div>
+          <div class="award-num"><span class="display d-xxl">50</span><sup>°</sup></div>
+          <h2 class="display d-l" style="margin-top:24px">{t.awards.title}</h2>
+          <p class="body-l awards-text">{t.awards.text}</p>
+        </div>
+        <div style="position:relative">
+          <div class="scrim" style="left:-12%;top:-40%;width:124%;height:180%" aria-hidden="true"></div>
+          <div class="pillars">
+            {t.awards.pillars.map((p) => (
+              <div class="pillar"><h3 class="label">{p.h}</h3><p class="body-m">{p.t}</p></div>
+            ))}
+          </div>
+          <button class="diploma" data-open="lightbox" aria-label={t.awards.zoom}>
+            <Image src={award} alt={t.awards.caption} widths={[480, 960]} sizes="(max-width: 1023px) 90vw, 480px" />
+          </button>
+          <p class="label stone diploma-cap">{t.awards.caption}</p>
+        </div>
+      </div>
+      <div class="awards-b" data-awards-b aria-hidden="true">
+        <div>
+          <div class="award-num"><span class="display d-xxl">50</span><sup>°</sup></div>
+          <p class="display d-m" style="margin-top:24px;white-space:pre-line">{t.awards.title}</p>
+          <p class="body-m" style="margin-top:24px">{t.awards.text}</p>
+        </div>
+        <div>
+          <button class="diploma" data-open="lightbox" tabindex="-1"><Image src={award} alt="" widths={[560, 1120]} sizes="560px" /></button>
+          <p class="label stone diploma-cap" style="text-align:center">{t.awards.caption}</p>
+        </div>
+        <div style="position:relative">
+          <div class="scrim" style="left:-30%;top:-30%;width:160%;height:160%"></div>
+          <div class="pillars">
+            {t.awards.pillars.map((p) => (
+              <div class="pillar"><h3 class="label">{p.h}</h3><p class="body-m">{p.t}</p></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" data-dialog="lightbox" aria-label={t.awards.caption}>
+    <button class="dlg-close" data-close aria-label={t.menu.close}>×</button>
+    <Image src={award} alt={t.awards.caption} widths={[990]} sizes="760px" />
+  </dialog>
+
+  <!-- INSTAGRAM: placeholder tiles until the Sapori feed images arrive; state 2 = columns drift apart -->
+  <section class="section ig pin-block" id="instagram" data-ig>
+    <div class="ig-head">
+      <h2 class="display d-l">{shared.handle}</h2>
+      <a class="btn btn-outline" href={shared.instagram} target="_blank" rel="noopener">{t.instagram.follow} <span class="arr">{arrow}</span></a>
+    </div>
+    <div class="ig-grid">
+      {igCols.map((col, ci) => (
+        <div class="ig-col" data-ig-col={ci}>
+          {col.map((tile) => (
+            <a class="ig-tile" href={shared.instagram} target="_blank" rel="noopener" data-label={t.instagram.view} style={`aspect-ratio:${tile.ratio}`}>
+              <Image src={tile.img} alt="" widths={[400, 700]} sizes="(max-width: 1023px) 50vw, 24vw" loading="lazy" />
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CONTACT: flat dark map; on hover it tilts and the buildings rise (MapLibre, desktop only) -->
+  <section class="section contact grain" id="kontakt" data-contact>
+    <div>
+      <div class="map-wrap" data-map>
+        <Image class="map-static" src={mapFlat} alt="Mapa okolia reštaurácie" widths={[620, 1240]} sizes="(max-width: 1023px) 100vw, 55vw" loading="lazy" />
+        <div class="map-gl" data-map-gl></div>
+        <span class="map-hint">{t.contact.mapHint}</span>
+      </div>
+      <p class="map-credit">© OpenMapTiles · © OpenStreetMap contributors</p>
+    </div>
+    <div class="contact-panel" data-contact-panel>
+      <h2 class="display d-xl">{t.contact.title}</h2>
+      <p class="display d-m contact-address">{shared.address[0]}<br />{shared.address[1]}</p>
+      <p class="body-s stone" style="max-width:420px">{t.contact.note}</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href={shared.maps} target="_blank" rel="noopener">{t.contact.navigate} <span class="arr">{arrow}</span></a>
+        <a class="btn btn-outline" href={shared.waze} target="_blank" rel="noopener">Waze <span class="arr">{arrow}</span></a>
+      </div>
+      <div class="contact-facts">
+        <div><span class="label">{t.contact.open}</span><p>{t.contact.hours}</p></div>
+        <div><span class="label">{t.contact.phone}</span><a href={shared.phoneHref}>{shared.phone}</a></div>
+        <div><span class="label">{t.contact.email}</span><a href={`mailto:${shared.email}`}>{shared.email}</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <img src="/logo.svg" alt="Da Andrea" width="120" height="55" />
+  <nav aria-label="Footer">
+    <a href={t.reserveUrl}>{t.footer.reserve}</a>
+    <a href={shared.terms}>{t.footer.terms}</a>
+    <a href={shared.privacy}>{t.footer.privacy}</a>
+    <a href={shared.instagram} target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <p class="company">{shared.company}</p>
+  <div class="copy"><span>© {new Date().getFullYear()} Da Andrea</span><span>Map data © OpenStreetMap contributors</span></div>
+</footer>
+
+<script>
+  import '../scripts/ui';
+  import '../scripts/motion';
+  import '../scripts/map';
+</script>

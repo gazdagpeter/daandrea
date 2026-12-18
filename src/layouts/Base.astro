@@ -1,0 +1,26 @@
+---
+import '../styles/global.css';
+import { content, langs, path, type Lang } from '../i18n/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.htmlTitle}</title>
+    <meta name="description" content={t.description} />
+    <meta name="theme-color" content="#141210" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={site + path(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={site + '/'} />
+    <meta property="og:title" content={t.htmlTitle} />
+    <meta property="og:description" content={t.description} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
