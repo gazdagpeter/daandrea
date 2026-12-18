@@ -156,7 +156,7 @@ const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, forma
         <h2 class="display d-xl rooms-title" data-rooms-title>{t.rooms.title}</h2>
         <ul class="room-tabs" role="tablist">
           {t.rooms.list.map((r, i) => (
-            <li><button class="room-tab" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-room={i} data-text={r.text} data-caption={r.caption}>{r.name}</button></li>
+            <li><button class="room-tab" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-room={i} data-text={r.text} data-caption={r.caption}><span class="row-arr" aria-hidden="true">{arrow}</span>{r.name}</button></li>
           ))}
         </ul>
         <p class="body-m room-text" data-room-text aria-live="polite">{t.rooms.list[0].text}</p>

@@ -160,6 +160,9 @@ dialog[open] { animation: dlg 0.5s var(--ease); }
 .room-tab { display: block; width: 100%; text-align: left; padding: 56px 0 28px; background: none; border: 0; color: var(--color-stone); cursor: pointer; font-family: var(--font-display); font-size: clamp(24px, 1.9vw, 36px); transition: color 0.4s var(--ease); }
 .room-tabs li:first-child .room-tab { padding-top: 0; }
 .room-tab[aria-selected='true'], .room-tab:hover { color: var(--color-ivory); }
+.room-tab { display: flex; align-items: center; }
+.row-arr { display: inline-block; width: 0; overflow: hidden; opacity: 0; transform: translateX(-24px); transition: width 0.5s var(--ease), opacity 0.4s var(--ease), transform 0.5s var(--ease), margin 0.5s var(--ease); }
+.room-tab:hover .row-arr, .room-tab:focus-visible .row-arr { width: 1.1em; margin-right: 0.3em; opacity: 1; transform: none; }
 .room-text { margin-top: 48px; max-width: 380px; min-height: 5em; position: relative; z-index: 3; }
 .room-pager { margin-top: 40px; display: flex; align-items: center; gap: 18px; color: var(--color-stone); position: relative; z-index: 3; }
 .room-pager i { width: 120px; height: 1px; background: var(--color-line); position: relative; }
