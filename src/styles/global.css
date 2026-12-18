@@ -271,9 +271,10 @@ dialog[open] { animation: dlg 0.5s var(--ease); }
 .contact-panel { padding: clamp(32px, 3.4vw, 64px); position: relative; }
 .contact-address { margin: 56px 0 18px; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 44px 0 56px; }
-.contact-facts { display: grid; grid-template-columns: repeat(3, auto); gap: 40px; justify-content: start; }
-.contact-facts .label { color: var(--color-stone); display: block; margin-bottom: 10px; }
-.contact-facts p, .contact-facts a { margin: 0; font-size: 14px; white-space: pre-line; }
+.contact-facts { display: grid; grid-template-columns: repeat(3, auto); gap: clamp(40px, 3.4vw, 64px); justify-content: start; }
+.contact-facts .label { color: rgb(237 230 218 / 0.7); display: block; margin-bottom: 14px; font-size: 12px; }
+.contact-facts p, .contact-facts a { margin: 0; font-family: var(--font-display); font-size: clamp(18px, 1.15vw, 22px); line-height: 1.35; color: var(--color-ivory); white-space: pre; }
+.contact-facts a:hover { opacity: 0.75; }
 
 /* ---------- Footer ---------- */
 .footer { border-top: 1px solid var(--color-line); padding: 96px var(--pad) 40px; display: grid; grid-template-columns: auto 1fr; gap: 64px 96px; align-items: start; }
