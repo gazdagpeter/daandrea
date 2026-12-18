@@ -114,9 +114,6 @@ async function init() {
       scrollTrigger: { trigger: '[data-awards]', start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true },
     });
 
-    /* CONTACT — info panel settles onto a surface card */
-    gsap.to('[data-contact-panel]', { '--panel': 1, ease: 'none', scrollTrigger: { trigger: '[data-contact]', start: 'top 60%', end: 'top 10%', scrub: true } });
-
     return () => { gsap.set('[data-hero-chef]', { clearProps: 'x' }); banner.style.clipPath = ''; };
   });
 
