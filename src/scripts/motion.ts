@@ -64,6 +64,7 @@ async function init() {
       return { top: s.top - m.top, left: s.left - m.left, right: m.right - s.right, bottom: m.bottom - s.bottom };
     };
     scene(rooms)
+      .eventCallback('onUpdate', function (this: gsap.core.Timeline) { rooms.classList.toggle('is-open', this.progress() > 0.35); })
       .to(frame, { top: () => off().top, left: () => off().left, right: () => off().right, bottom: () => off().bottom, duration: 1 }, 0)
       .to('[data-room-shade]', { autoAlpha: 1 }, 0.3)
       .to('[data-rooms-title], [data-room-caption]', { autoAlpha: 0 }, 0)
