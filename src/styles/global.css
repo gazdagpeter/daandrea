@@ -129,9 +129,6 @@ a { color: inherit; text-decoration: none; }
 .menu-row .arr { transition: transform 0.4s var(--ease); color: var(--color-ivory); }
 .menu-row:hover, .menu-row:focus-visible { background: var(--color-accent); padding-inline: 24px; }
 .menu-row:hover .arr { transform: translateX(5px); }
-.row-title { display: inline-flex; align-items: center; }
-.row-arr { display: inline-block; width: 0; overflow: hidden; opacity: 0; transform: translateX(-24px); font-size: clamp(22px, min(2vw, 3.6vh), 36px); transition: width 0.5s var(--ease), opacity 0.4s var(--ease), transform 0.5s var(--ease), margin 0.5s var(--ease); }
-.menu-row:hover .row-arr, .menu-row:focus-visible .row-arr { width: 1.1em; margin-right: 0.35em; opacity: 1; transform: none; }
 .menu-note { margin: clamp(16px, 3vh, 40px) 0 0; font-style: italic; color: var(--color-stone); max-width: 420px; }
 .menu-big { position: absolute; inset: 0 auto 0 0; width: 50%; overflow: hidden; opacity: 0; visibility: hidden; }
 .menu-big img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.6s var(--ease); }

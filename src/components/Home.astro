@@ -113,12 +113,12 @@ const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, forma
             <li>
               {'tasting' in it && it.tasting ? (
                 <button class="menu-row" data-food-key={it.img} data-open="tasting">
-                  <span class="row-title"><span class="row-arr" aria-hidden="true">{arrow}</span><span class="display">{it.title}</span></span>
+                  <span class="display">{it.title}</span>
                   <span class="meta"><span class="label">{it.meta}</span><span class="arr">{arrow}</span></span>
                 </button>
               ) : (
                 <a class="menu-row" href={it.href} target={it.href.startsWith('http') || it.href.endsWith('.pdf') ? '_blank' : undefined} rel="noopener" data-food-key={it.img}>
-                  <span class="row-title"><span class="row-arr" aria-hidden="true">{arrow}</span><span class="display">{it.title}</span></span>
+                  <span class="display">{it.title}</span>
                   <span class="meta"><span class="label">{it.meta}</span><span class="arr">{arrow}</span></span>
                 </a>
               )}
