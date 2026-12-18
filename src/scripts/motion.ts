@@ -70,12 +70,6 @@ async function init() {
       .to('[data-rooms-title], [data-room-caption]', { autoAlpha: 0 }, 0)
       .to('[data-badge]', { y: () => rooms.getBoundingClientRect().bottom - media.getBoundingClientRect().top - 260, x: -40 }, 0);
 
-    /* AWARDS — state 2: diploma to the centre, pillars stack on the right (flakes keep drifting in CSS) */
-    const awards = $('[data-awards]');
-    scene(awards)
-      .to('[data-awards-a]', { autoAlpha: 0, y: -60 }, 0)
-      .fromTo('[data-awards-b]', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0 }, 0.3);
-
     /* INSTAGRAM — columns drift apart while scrolling through */
     const ys = [0, -140, 60, -220];
     document.querySelectorAll<HTMLElement>('[data-ig-col]').forEach((col, i) =>

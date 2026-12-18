@@ -19,6 +19,7 @@ import lounge from '../assets/img/lounge.jpg';
 import vchod from '../assets/img/vchod.jpg';
 import bar from '../assets/img/bar.jpg';
 import award from '../assets/img/award-50.jpg';
+import awardDark from '../assets/img/award-50-dark.jpg';
 import mapFlat from '../assets/img/map-flat.jpg';
 
 interface Props { lang: Lang }
@@ -181,8 +182,8 @@ const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, forma
     </div>
   </section>
 
-  <!-- AWARDS: wall-flake motif, subtly animated; state 2 = diploma moves to centre, pillars stack on the right -->
-  <section class="section awards grain pin-block" id="ocenenia" data-awards>
+  <!-- AWARDS: single state (Péter); wall-flake motif drifts subtly; diploma shown in a dark version, click opens the original -->
+  <section class="section awards grain" id="ocenenia" data-awards>
     <div class="flakes" aria-hidden="true"></div>
     <div class="awards-inner">
       <div class="awards-a" data-awards-a>
@@ -199,28 +200,9 @@ const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, forma
             ))}
           </div>
           <button class="diploma" data-open="lightbox" aria-label={t.awards.zoom}>
-            <Image src={award} alt={t.awards.caption} widths={[480, 960]} sizes="(max-width: 1023px) 90vw, 480px" />
+            <Image src={awardDark} alt={t.awards.caption} widths={[480, 960]} sizes="(max-width: 1023px) 90vw, 480px" />
           </button>
           <p class="label stone diploma-cap">{t.awards.caption}</p>
-        </div>
-      </div>
-      <div class="awards-b" data-awards-b aria-hidden="true">
-        <div>
-          <div class="award-num"><span class="display d-xxl">50</span><sup>°</sup></div>
-          <p class="display d-m" style="margin-top:24px;white-space:pre-line">{t.awards.title}</p>
-          <p class="body-m" style="margin-top:24px">{t.awards.text}</p>
-        </div>
-        <div>
-          <button class="diploma" data-open="lightbox" tabindex="-1"><Image src={award} alt="" widths={[560, 1120]} sizes="560px" /></button>
-          <p class="label stone diploma-cap" style="text-align:center">{t.awards.caption}</p>
-        </div>
-        <div style="position:relative">
-          <div class="scrim" style="left:-30%;top:-30%;width:160%;height:160%"></div>
-          <div class="pillars">
-            {t.awards.pillars.map((p) => (
-              <div class="pillar"><h3 class="label">{p.h}</h3><p class="body-m">{p.t}</p></div>
-            ))}
-          </div>
         </div>
       </div>
     </div>
