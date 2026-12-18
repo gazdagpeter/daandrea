@@ -114,12 +114,6 @@ async function init() {
       scrollTrigger: { trigger: '[data-awards]', start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true },
     });
 
-    /* INSTAGRAM — columns drift apart while scrolling through */
-    const ys = [0, -140, 60, -220];
-    document.querySelectorAll<HTMLElement>('[data-ig-col]').forEach((col, i) =>
-      gsap.to(col, { y: ys[i], ease: 'none', scrollTrigger: { trigger: '[data-ig]', start: 'top bottom', end: 'bottom top', scrub: true } }),
-    );
-
     /* CONTACT — info panel settles onto a surface card */
     gsap.to('[data-contact-panel]', { '--panel': 1, ease: 'none', scrollTrigger: { trigger: '[data-contact]', start: 'top 60%', end: 'top 10%', scrub: true } });
 

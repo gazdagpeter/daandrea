@@ -124,3 +124,29 @@ if (counter && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'Inter
   }, { threshold: 0.5 });
   io.observe(counter);
 }
+
+// Instagram gallery: arrows page one slide at a time, progress bar follows the scroll (swipe works natively)
+const track = document.querySelector<HTMLElement>('[data-gallery-track]');
+if (track) {
+  const prev = document.querySelector<HTMLButtonElement>('[data-gallery-prev]')!;
+  const next = document.querySelector<HTMLButtonElement>('[data-gallery-next]')!;
+  const bar = document.querySelector<HTMLElement>('[data-gallery-bar]')!;
+  const step = () => { const sl = track.children[0] as HTMLElement; return sl.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0'); };
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    const visible = track.clientWidth / track.scrollWidth;
+    bar.style.width = `${visible * 100}%`;
+    bar.style.left = `${max > 0 ? (track.scrollLeft / max) * (1 - visible) * 100 : 0}%`;
+    prev.disabled = track.scrollLeft < 8;
+    next.disabled = track.scrollLeft > max - 8;
+  };
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+  });
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}

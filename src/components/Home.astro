@@ -28,12 +28,7 @@ const t = content[lang];
 
 const food = { polievka, diavola, dezert, bufala, salat } as const;
 const rooms = { telikert, korterem, terasz } as const;
-const igCols = [
-  [{ img: korterem, ratio: '3/4.3' }, { img: korteremEste, ratio: '4/2.4' }],
-  [{ img: burrata, ratio: '1/1' }, { img: diavola, ratio: '4/2.8', pos: '50% 50%' }],
-  [{ img: lounge, ratio: '1/1' }, { img: vchod, ratio: '4/2.8' }],
-  [{ img: bar, ratio: '4/5' }],
-];
+const igSlides = [korterem, burrata, lounge, bar, diavola, korteremEste, vchod];
 const arrow = '→';
 // Full-size textures for the WebGL ripple reveal (desktop only, loaded lazily by ripple.ts)
 const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, format: 'webp' }), getImage({ src: chefWhite, width: 1284, format: 'webp' })]);
@@ -216,22 +211,24 @@ const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, forma
     <Image src={award} alt={t.awards.caption} widths={[990]} sizes="760px" />
   </dialog>
 
-  <!-- INSTAGRAM: placeholder tiles until the Sapori feed images arrive; state 2 = columns drift apart -->
-  <section class="section ig pin-block" id="instagram" data-ig>
+  <!-- INSTAGRAM: big-image gallery (2 slides + a peek of the 3rd), arrows sit on the images; native swipe/scroll-snap.
+       Placeholder photos until the Sapori feed images arrive -->
+  <section class="section ig" id="instagram" data-ig>
     <div class="ig-head">
       <h2 class="display d-l">{shared.handle}</h2>
       <a class="btn btn-outline" href={shared.instagram} target="_blank" rel="noopener">{t.instagram.follow} <span class="arr">{arrow}</span></a>
     </div>
-    <div class="ig-grid">
-      {igCols.map((col, ci) => (
-        <div class="ig-col" data-ig-col={ci}>
-          {col.map((tile) => (
-            <a class="ig-tile" href={shared.instagram} target="_blank" rel="noopener" data-label={t.instagram.view} style={`aspect-ratio:${tile.ratio}`}>
-              <Image src={tile.img} alt="" widths={[400, 700]} sizes="(max-width: 1023px) 50vw, 24vw" loading="lazy" />
-            </a>
-          ))}
-        </div>
-      ))}
+    <div class="ig-gallery" data-gallery>
+      <div class="ig-track" data-gallery-track tabindex="0" aria-label={shared.handle}>
+        {igSlides.map((img, i) => (
+          <a class="ig-slide" href={shared.instagram} target="_blank" rel="noopener" data-label={t.instagram.view} aria-label={`${t.instagram.view} ${i + 1}/${igSlides.length}`}>
+            <Image src={img} alt="" widths={[600, 1000, 1400]} sizes="(max-width: 1023px) 82vw, 42vw" loading="lazy" />
+          </a>
+        ))}
+      </div>
+      <button class="ig-nav ig-prev" data-gallery-prev aria-label="Previous">←</button>
+      <button class="ig-nav ig-next" data-gallery-next aria-label="Next">→</button>
+      <div class="ig-progress" aria-hidden="true"><b data-gallery-bar></b></div>
     </div>
   </section>
 
