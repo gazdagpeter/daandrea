@@ -12,7 +12,7 @@ for f in ['index.html', 'en/index.html', 'it/index.html']:
     up = '../' * f.count('/')
     s = open(f).read()
     s = re.sub(r'(?<=["\s,])/_astro/', up + 'assets/', s)
-    s = s.replace('"/logo.svg"', f'"{up}logo.svg"').replace('"/map-tiles/', f'"{up}map-tiles/').replace('"/maplibre-gl-worker.mjs"', f'"{up}maplibre-gl-worker.mjs"')
+    s = s.replace('"/logo.svg"', f'"{up}logo.svg"').replace('"/map-data.geojson"', f'"{up}map-data.geojson"').replace('"/maplibre-gl-worker.mjs"', f'"{up}maplibre-gl-worker.mjs"')
     s = re.sub(r'href="/menu/[^"]+"', 'href="https://daandrea.utaliana.sk/"', s)
     s = s.replace('href="/en/"', f'href="{up}en/index.html"').replace('href="/it/"', f'href="{up}it/index.html"').replace('href="/"', f'href="{up}index.html"')
     s = s.replace('</title>', '</title>' + SEARCH, 1)

@@ -235,7 +235,7 @@ const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, forma
   <!-- CONTACT: flat dark map; on hover it tilts and the buildings rise (MapLibre, desktop only) -->
   <section class="section contact grain" id="kontakt" data-contact>
     <div>
-      <div class="map-wrap" data-map data-tiles="/map-tiles/{z}/{x}/{y}.pbf" data-worker="/maplibre-gl-worker.mjs">
+      <div class="map-wrap" data-map data-mapdata="/map-data.geojson" data-worker="/maplibre-gl-worker.mjs">
         <Image class="map-static" src={mapFlat} alt="Mapa okolia reštaurácie" widths={[620, 1240]} sizes="(max-width: 1023px) 100vw, 55vw" loading="lazy" />
         <div class="map-gl" data-map-gl></div>
         <span class="map-hint">{t.contact.mapHint}</span>

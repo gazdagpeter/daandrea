@@ -33,18 +33,18 @@ async function init(wrap: HTMLElement) {
     style: {
       version: 8,
       sources: {
-        // self-hosted OpenMapTiles z14 tiles for the few hundred metres around the restaurant (from OpenFreeMap):
-        // no third-party request at runtime, and it also works inside the sandboxed preview
-        omt: { type: 'vector', tiles: [new URL(wrap.dataset.tiles!, location.href).href.replace(/%7B/g, '{').replace(/%7D/g, '}')], minzoom: 14, maxzoom: 14, bounds: [17.0728, 48.1368, 17.1166, 48.1660] },
+        // self-hosted extract of OpenMapTiles data (from OpenFreeMap) for the few hundred metres around the restaurant:
+        // no third-party request at runtime, and it also works inside the sandboxed preview. Feature property `l` = source layer.
+        omt: { type: 'geojson', data: new URL(wrap.dataset.mapdata!, location.href).href },
         home: { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [shared.footprint as unknown as [number, number][]] } } },
       },
       layers: [
         { id: 'bg', type: 'background', paint: { 'background-color': C.bg } },
-        { id: 'park', type: 'fill', source: 'omt', 'source-layer': 'landcover', paint: { 'fill-color': C.park } },
-        { id: 'park2', type: 'fill', source: 'omt', 'source-layer': 'park', paint: { 'fill-color': C.park } },
-        { id: 'water', type: 'fill', source: 'omt', 'source-layer': 'water', paint: { 'fill-color': C.water } },
-        { id: 'roads', type: 'line', source: 'omt', 'source-layer': 'transportation', paint: { 'line-color': ['match', ['get', 'class'], ['primary', 'secondary', 'tertiary'], C.roadMajor, C.road], 'line-width': ['interpolate', ['linear'], ['zoom'], 14, 1, 18, ['match', ['get', 'class'], ['path', 'track'], 1.2, 9]] } },
-        { id: 'buildings', type: 'fill-extrusion', source: 'omt', 'source-layer': 'building', paint: { 'fill-extrusion-color': C.building, 'fill-extrusion-height': 0, 'fill-extrusion-opacity': 0.95, 'fill-extrusion-vertical-gradient': true } },
+        { id: 'park', type: 'fill', source: 'omt', filter: ['==', ['get', 'l'], 'landcover'], paint: { 'fill-color': C.park } },
+        { id: 'park2', type: 'fill', source: 'omt', filter: ['==', ['get', 'l'], 'park'], paint: { 'fill-color': C.park } },
+        { id: 'water', type: 'fill', source: 'omt', filter: ['==', ['get', 'l'], 'water'], paint: { 'fill-color': C.water } },
+        { id: 'roads', type: 'line', source: 'omt', filter: ['==', ['get', 'l'], 'transportation'], paint: { 'line-color': ['match', ['get', 'class'], ['primary', 'secondary', 'tertiary'], C.roadMajor, C.road], 'line-width': ['interpolate', ['linear'], ['zoom'], 14, 1, 18, ['match', ['get', 'class'], ['path', 'track'], 1.2, 9]] } },
+        { id: 'buildings', type: 'fill-extrusion', source: 'omt', filter: ['==', ['get', 'l'], 'building'], paint: { 'fill-extrusion-color': C.building, 'fill-extrusion-height': 0, 'fill-extrusion-opacity': 0.95, 'fill-extrusion-vertical-gradient': true } },
         { id: 'home', type: 'fill-extrusion', source: 'home', paint: { 'fill-extrusion-color': C.accent, 'fill-extrusion-height': 0, 'fill-extrusion-opacity': 1 } },
       ],
     },
