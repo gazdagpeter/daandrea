@@ -12,7 +12,7 @@ if (wrap && matchMedia(DESKTOP).matches) {
   io.observe(wrap);
 }
 
-const C = { bg: '#141210', park: '#181b15', road: '#2a2521', roadMajor: '#332d28', building: '#2b2622', buildingTop: '#3a332d', water: '#101417', accent: '#8a3322' };
+const C = { bg: '#141210', park: '#1b1917', road: '#2a2521', roadMajor: '#332d28', building: '#2b2622', buildingTop: '#3a332d', water: '#121110', accent: '#8a3322' };
 
 async function init(wrap: HTMLElement) {
   const [mod] = await Promise.all([import('maplibre-gl'), import('maplibre-gl/dist/maplibre-gl.css')]);
@@ -51,6 +51,14 @@ async function init(wrap: HTMLElement) {
   });
 
   map.on('load', () => wrap.classList.add('gl-ready'));
+
+  // restaurant logo floating above the building, shown in the raised (hover) state
+  const fp = shared.footprint as unknown as [number, number][];
+  const mid: [number, number] = [fp.reduce((a, p) => a + p[0], 0) / fp.length, fp.reduce((a, p) => a + p[1], 0) / fp.length];
+  const pin = document.createElement('div');
+  pin.className = 'map-logo';
+  pin.innerHTML = `<span><img alt="Da Andrea" src="${document.querySelector<HTMLImageElement>('.logo img')?.src ?? ''}"><i></i></span>`;
+  new maplibregl.Marker({ element: pin, anchor: 'bottom' }).setLngLat(mid).addTo(map);
 
   // k = 0 (flat) … 1 (maquette)
   let k = 0, raf = 0;
