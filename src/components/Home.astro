@@ -188,22 +188,24 @@ const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, forma
     <div class="flakes" aria-hidden="true"></div>
     <div class="awards-inner">
       <div class="awards-a" data-awards-a>
-        <div>
-          <div class="award-num"><span class="display d-xxl">50</span><sup>°</sup></div>
+        <div class="awards-copy">
+          <div class="award-num"><span class="display d-xxl"><span data-count="50">50</span></span><sup>°</sup></div>
           <h2 class="display d-l" style="margin-top:24px">{t.awards.title}</h2>
           <p class="body-l awards-text">{t.awards.text}</p>
         </div>
-        <div style="position:relative">
-          <div class="scrim" style="left:-12%;top:-40%;width:124%;height:180%" aria-hidden="true"></div>
+        <figure class="awards-dip">
+          <button class="diploma" data-open="lightbox" aria-label={t.awards.zoom}>
+            <Image src={awardDark} alt={t.awards.caption} widths={[400, 800]} sizes="(max-width: 1023px) 80vw, 360px" />
+          </button>
+          <figcaption class="label stone diploma-cap">{t.awards.caption}</figcaption>
+        </figure>
+        <div class="awards-side">
+          <div class="scrim" style="left:-30%;top:-30%;width:160%;height:160%" aria-hidden="true"></div>
           <div class="pillars">
             {t.awards.pillars.map((p) => (
               <div class="pillar"><h3 class="label">{p.h}</h3><p class="body-m">{p.t}</p></div>
             ))}
           </div>
-          <button class="diploma" data-open="lightbox" aria-label={t.awards.zoom}>
-            <Image src={awardDark} alt={t.awards.caption} widths={[480, 960]} sizes="(max-width: 1023px) 90vw, 480px" />
-          </button>
-          <p class="label stone diploma-cap">{t.awards.caption}</p>
         </div>
       </div>
     </div>

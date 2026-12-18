@@ -101,3 +101,26 @@ const placeChef = () => {
 placeChef();
 document.fonts?.ready.then(placeChef);
 addEventListener('resize', placeChef);
+
+// Awards: the "50" counts up when the block comes into view (skipped with reduced motion)
+const counter = document.querySelector<HTMLElement>('[data-count]');
+if (counter && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const target = Number(counter.dataset.count) || 0;
+  const lock = () => { const cur = counter.textContent; counter.style.minWidth = ''; counter.textContent = String(target); counter.style.minWidth = counter.offsetWidth + 'px'; counter.textContent = cur; };
+  lock();
+  counter.textContent = '0';
+  document.fonts?.ready.then(lock);
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const t0 = performance.now(), dur = 1800;
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 4);
+      counter.textContent = String(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: 0.5 });
+  io.observe(counter);
+}
