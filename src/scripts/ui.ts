@@ -1,8 +1,19 @@
 // Small UI behaviours that work everywhere (desktop + mobile), no animation library needed.
 
 const header = document.querySelector<HTMLElement>('[data-header]');
-const onScroll = () => header?.classList.toggle('is-solid', window.scrollY > 40);
+// Header: hidden while scrolling down, slides back in as soon as the visitor scrolls up
+let lastY = window.scrollY;
+const onScroll = () => {
+  const y = window.scrollY;
+  header?.classList.toggle('is-solid', y > 40);
+  if (Math.abs(y - lastY) > 6) {
+    const hide = y > lastY && y > 140 && !header?.classList.contains('nav-open');
+    header?.classList.toggle('is-hidden', hide);
+    lastY = y;
+  }
+};
 onScroll();
+header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
 window.addEventListener('scroll', onScroll, { passive: true });
 
 // Mobile nav
