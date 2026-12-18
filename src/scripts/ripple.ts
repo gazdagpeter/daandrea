@@ -26,7 +26,7 @@ async function init(host: HTMLElement) {
 
   const vs = `attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; v.y = 1. - v.y; gl_Position = vec4(p, 0., 1.); }`;
   const fs = `precision highp float;
-    varying vec2 v; uniform sampler2D A, B, M; uniform vec2 scale, offs; uniform float t;
+    varying vec2 v; uniform sampler2D A, B, M; uniform vec2 scale, offs; uniform float t, swap;
     float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
       return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
@@ -36,11 +36,15 @@ async function init(host: HTMLElement) {
       float m = texture2D(M, v + w * .045).r;           // wobbly edge
       float band = clamp(m * (1. - m) * 4., 0., 1.);    // strongest at the edge of the reveal
       vec2 d = w * band * .03;                          // liquid refraction at the edge
-      vec4 a = texture2D(A, uv + d * .5);
       vec2 ca = vec2(band * .006, 0.);                  // slight red/blue split at the edge
-      vec4 b = vec4(texture2D(B, uv + d + ca).r, texture2D(B, uv + d).g, texture2D(B, uv + d - ca).b, 1.);
+      vec3 a0 = texture2D(A, uv + d * .5).rgb;
+      vec3 b0 = texture2D(B, uv + d * .5).rgb;
+      vec3 a1 = vec3(texture2D(A, uv + d + ca).r, texture2D(A, uv + d).g, texture2D(A, uv + d - ca).b);
+      vec3 b1 = vec3(texture2D(B, uv + d + ca).r, texture2D(B, uv + d).g, texture2D(B, uv + d - ca).b);
+      vec3 base = mix(a0, b0, swap);                    // state 1: black shirt, state 2: chef jacket
+      vec3 hover = mix(b1, a1, swap);                   // the brush always reveals the other one
       float k = smoothstep(.25, .75, m);
-      gl_FragColor = vec4(mix(a.rgb, b.rgb, k), 1.);
+      gl_FragColor = vec4(mix(base, hover, k), 1.);
     }`;
   const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const prog = gl.createProgram()!;
@@ -123,6 +127,14 @@ async function init(host: HTMLElement) {
     raf = idle > 160 ? 0 : requestAnimationFrame(frame); // stop when the trail has faded
   }
   function start() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  let swap = 0;
+  addEventListener('hero-swap', (e) => {
+    const v = (e as CustomEvent<number>).detail;
+    if (v === swap) return;
+    swap = v; gl.uniform1f(U('swap'), swap);
+    if (!raf) draw(performance.now());
+  });
 
   new ResizeObserver(resize).observe(host);
   resize();

@@ -31,8 +31,12 @@ async function init() {
       .to('[data-hero-chef]', { x: () => { const c = $('[data-hero-chef]'); return innerWidth * 0.27 - (c.offsetLeft + c.offsetWidth / 2); } }, 0)
       .fromTo('[data-hero-quote]', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0 }, 0.35)
       .eventCallback('onUpdate', function (this: gsap.core.Timeline) {
-        const s = this.progress() > 0.5 ? 1 : 0;
+        const p = this.progress();
+        const s = p > 0.5 ? 1 : 0;
         dots.forEach((d, i) => d.classList.toggle('on', i === s));
+        // state 2: the chef-jacket photo becomes the base image, hover reveals the black one (ripple.ts)
+        const swap = Math.min(1, Math.max(0, (p - 0.25) / 0.4));
+        dispatchEvent(new CustomEvent('hero-swap', { detail: swap }));
       });
 
     /* MENU — state 2: big dish photo wipes in from the left, title joins the list */
