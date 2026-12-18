@@ -108,9 +108,9 @@ async function init() {
       .to('.room-tabs', { y: () => left().dy, scale: () => left().LS, transformOrigin: '0% 0%', duration: 1 }, 0)
       .to('.room-text, .room-pager', { y: () => left().dy - left().lift, duration: 1 }, 0);
 
-    /* ROOMS → AWARDS — the awards block slides over the rooms, which lag behind (parallax) and dim */
-    gsap.fromTo('.rooms-grid', { y: 0, autoAlpha: 1 }, {
-      y: () => innerHeight * 0.55, autoAlpha: 0.35, ease: 'none',
+    /* ROOMS → AWARDS — the awards block slides over the rooms, which lag behind (parallax) */
+    gsap.fromTo('.rooms-grid', { y: 0 }, {
+      y: () => innerHeight * 0.55, ease: 'none',
       scrollTrigger: { trigger: '[data-awards]', start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true },
     });
 

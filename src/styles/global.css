@@ -189,7 +189,7 @@ dialog[open] { animation: dlg 0.5s var(--ease); }
 .badge360 .label { font-size: 8px; letter-spacing: 0.2em; line-height: 1.5; }
 
 /* ---------- Awards ---------- */
-.awards { overflow: hidden; background: var(--color-bg); z-index: 2; box-shadow: 0 -40px 90px rgb(0 0 0 / 0.55); }
+.awards { overflow: hidden; background: var(--color-bg); z-index: 2; }
 .flakes { position: absolute; inset: -6%; background: url('/flakes.webp') center / 1100px auto repeat; opacity: 0.5; animation: flakes-drift 90s linear infinite alternate, flakes-breathe 14s ease-in-out infinite alternate; will-change: transform, opacity; }
 @keyframes flakes-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-3%, -2%, 0) scale(1.04); } }
 @keyframes flakes-breathe { from { opacity: 0.42; } to { opacity: 0.56; } }
