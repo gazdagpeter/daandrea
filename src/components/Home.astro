@@ -94,9 +94,8 @@ const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, forma
   <section class="section menu pin-block" id="menu" data-menu>
     <div class="menu-big" data-menu-big aria-hidden="true">
       {Object.entries(food).map(([k, img]) => (
-        <Image src={img} alt="" widths={[720, 1440]} sizes="50vw" data-food={k} style={k === 'diavola' ? 'opacity:1' : 'opacity:0'} />
+        <Image src={img} alt="" widths={[720, 1440]} sizes="50vw" data-food={k} style={k === t.menu.items[0].img ? 'opacity:1' : 'opacity:0'} />
       ))}
-      <figcaption>{t.menu.bigCaption}</figcaption>
     </div>
     <div class="menu-grid">
       <div class="collage" data-menu-collage>
