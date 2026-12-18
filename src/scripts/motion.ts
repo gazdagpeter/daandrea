@@ -49,20 +49,11 @@ async function init() {
       .to(banner, { '--by': '0%', ease: 'power3.out', duration: 0.55 })
       .to(banner.children, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.4 }, 0.62);
 
-    /* MENU — state 2: big dish photo wipes in from the left, title joins the list */
+    /* MENU — state 2: big dish photo wipes in over the left half; the right side (title + list) stays put */
     const menu = $('[data-menu]');
-    const h2 = menu.querySelector<HTMLElement>('[data-menu-head] h2')!;
-    const list = $('[data-menu-listwrap]');
     scene(menu)
       .to('[data-menu-collage]', { autoAlpha: 0, x: -80 }, 0)
-      .to('[data-menu-head] p', { autoAlpha: 0 }, 0)
-      .fromTo('[data-menu-big]', { autoAlpha: 1, clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, 0)
-      .to(h2, {
-        x: () => list.getBoundingClientRect().left - h2.getBoundingClientRect().left + Number(gsap.getProperty(h2, 'x')),
-        y: () => list.getBoundingClientRect().top - h2.getBoundingClientRect().bottom - 56 + Number(gsap.getProperty(h2, 'y')),
-        scale: 0.6,
-        transformOrigin: 'left bottom',
-      }, 0);
+      .fromTo('[data-menu-big]', { autoAlpha: 1, clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, 0);
 
     /* ROOMS — state 2: photo opens to full bleed, selector sits on top of it */
     const rooms = $('[data-rooms]');

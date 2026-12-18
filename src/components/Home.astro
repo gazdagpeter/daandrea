@@ -97,15 +97,15 @@ const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, forma
       ))}
       <figcaption>{t.menu.bigCaption}</figcaption>
     </div>
-    <div class="menu-head" data-menu-head>
-      <h2 class="display d-xl">{t.menu.title}</h2>
-      <p class="body-l stone">{t.menu.intro}</p>
-    </div>
-    <div class="menu-body">
+    <div class="menu-grid">
       <div class="collage" data-menu-collage>
         <figure class="c1"><Image src={bufala} alt="Pizza" widths={[600, 1100]} sizes="(max-width: 1023px) 70vw, 36vw" /></figure>
         <figure class="c2"><Image src={burrata} alt="Burrata" /></figure>
         <figure class="c3"><Image src={cestoviny} alt="Pasta" /></figure>
+      </div>
+      <div class="menu-head" data-menu-head>
+        <h2 class="display d-xl">{t.menu.title}</h2>
+        <p class="body-l stone">{t.menu.intro}</p>
       </div>
       <div data-menu-listwrap>
         <ul class="menu-list">
