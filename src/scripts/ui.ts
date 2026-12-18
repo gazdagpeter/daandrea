@@ -67,7 +67,11 @@ const selectRoom = (i: number) => {
   if (roomCap) roomCap.textContent = tab.dataset.caption ?? '';
   if (roomBar) roomBar.style.transform = `translateX(${current * 100}%)`;
 };
-tabs.forEach((t, i) => t.addEventListener('click', () => selectRoom(i)));
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectRoom(i)); // touch / keyboard
+  // desktop with a mouse: hovering a room name switches the photo
+  t.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover) and (pointer: fine)').matches) selectRoom(i); });
+});
 document.querySelector('[data-room-next]')?.addEventListener('click', () => selectRoom(current + 1));
 
 // Hero: the chef photo is centred in the gap between "Da" and "Andrea" (desktop layout)
