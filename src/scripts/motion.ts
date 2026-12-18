@@ -68,11 +68,14 @@ async function init() {
       return { top, left: s.left - m.left, right: m.right - s.right, bottom: m.bottom - s.bottom };
     };
     const px = (el: Element, prop: string) => parseFloat(getComputedStyle(el).getPropertyValue(prop)) || 0;
+    // layout boxes relative to the block, ignoring transforms (the timeline may be mid-way when values are re-measured)
+    const absTop = (el: HTMLElement) => { let y = 0, n: HTMLElement | null = el; while (n) { y += n.offsetTop; n = n.offsetParent as HTMLElement | null; } return y; };
+    const box = (el: HTMLElement) => { const top = absTop(el) - absTop(rooms); return { top, height: el.offsetHeight, bottom: top + el.offsetHeight }; };
     const left = () => {
-      const s = rooms.getBoundingClientRect();
-      const t = $('[data-rooms-title]').getBoundingClientRect();
-      const tabs = $('.room-tabs').getBoundingClientRect();
-      const pager = $('.room-pager').getBoundingClientRect();
+      const s = { top: 0, height: rooms.offsetHeight };
+      const t = box($('[data-rooms-title]'));
+      const tabs = box($('.room-tabs'));
+      const pager = box($('.room-pager'));
       const blockTop = Math.min(0, innerHeight - s.height); // block top on screen while pinned
       const edge = Math.max(32, innerHeight * 0.055);        // same breathing room above the title and below the pager
       const topGap = photoTop() + edge;
@@ -118,4 +121,5 @@ async function init() {
   });
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
