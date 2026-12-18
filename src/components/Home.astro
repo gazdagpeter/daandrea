@@ -260,15 +260,32 @@ const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, forma
 </main>
 
 <footer class="footer">
-  <img src="/logo.svg" alt="Da Andrea" width="120" height="55" />
-  <nav aria-label="Footer">
-    <a href={t.reserveUrl}>{t.footer.reserve}</a>
-    <a href={shared.terms}>{t.footer.terms}</a>
-    <a href={shared.privacy}>{t.footer.privacy}</a>
-    <a href={shared.instagram} target="_blank" rel="noopener">Instagram</a>
-  </nav>
-  <p class="company">{shared.company}</p>
-  <div class="copy"><span>© {new Date().getFullYear()} Da Andrea</span><span>Map data © OpenStreetMap contributors</span></div>
+  <div class="footer-top">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href={t.reserveUrl}><span class="row-arr" aria-hidden="true">{arrow}</span>{t.footer.reserve}</a>
+      <a href={shared.terms}><span class="row-arr" aria-hidden="true">{arrow}</span>{t.footer.terms}</a>
+      <a href={shared.privacy}><span class="row-arr" aria-hidden="true">{arrow}</span>{t.footer.privacy}</a>
+    </nav>
+    <div class="footer-info">
+      <p>Majakovského 9<br />811 04 Bratislava</p>
+      <p><a href={shared.phoneHref}>{shared.phone}</a><br /><a href={`mailto:${shared.email}`}>{shared.email}</a></p>
+      <div class="socials">
+        <a href={shared.instagram} target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href={shared.facebook} target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>
+        </a>
+      </div>
+      <p class="company">{shared.company}</p>
+    </div>
+  </div>
+  <img class="footer-logo" src="/logo.svg" alt="Da Andrea" width="264" height="120" loading="lazy" />
+  <div class="copy">
+    <span>© {new Date().getFullYear()} Da Andrea</span>
+    <span>Map data © OpenStreetMap contributors</span>
+    <span>Created by cstudios</span>
+  </div>
 </footer>
 
 <script>

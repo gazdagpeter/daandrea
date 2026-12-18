@@ -235,6 +235,7 @@ export const shared = {
   giftUrl: 'mailto:info@utaliana.com?subject=Dar%C4%8Dekov%C3%BD%20poukaz%20%2F%20Gift%20voucher',
   address: ['Majakovského 9', '811 04 Bratislava'],
   instagram: 'https://www.instagram.com/andreaena_utaliana/',
+  facebook: 'https://www.facebook.com/', // TODO: Da Andrea's Facebook page URL (not on the current site)
   handle: '@andreaena_utaliana',
   tour: 'https://my.vpromo.sk/en/tour/da-andrea?play=1',
   maps: 'https://www.google.com/maps/dir/?api=1&destination=48.1548376,17.0912994',
