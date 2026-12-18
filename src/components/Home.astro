@@ -261,11 +261,18 @@ const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, forma
 
 <footer class="footer">
   <div class="footer-top">
-    <nav class="footer-nav" aria-label="Footer">
-      <a href={t.reserveUrl}><span class="row-arr" aria-hidden="true">{arrow}</span>{t.footer.reserve}</a>
-      <a href={shared.terms}><span class="row-arr" aria-hidden="true">{arrow}</span>{t.footer.terms}</a>
-      <a href={shared.privacy}><span class="row-arr" aria-hidden="true">{arrow}</span>{t.footer.privacy}</a>
-    </nav>
+    <div class="footer-navs">
+      <nav class="footer-nav" aria-label="Footer">
+        {[['#menu', t.nav.menu], ['#priestory', t.nav.rooms], ['#ocenenia', t.nav.awards], ['#instagram', t.nav.instagram], ['#kontakt', t.nav.contact]].map(([href, label]) => (
+          <a href={href}><span class="row-arr" aria-hidden="true">{arrow}</span>{label}</a>
+        ))}
+      </nav>
+      <nav class="footer-sub" aria-label="Legal">
+        <a href={t.reserveUrl}>{t.footer.reserve}</a>
+        <a href={shared.terms}>{t.footer.terms}</a>
+        <a href={shared.privacy}>{t.footer.privacy}</a>
+      </nav>
+    </div>
     <div class="footer-info">
       <p>Majakovského 9<br />811 04 Bratislava</p>
       <p><a href={shared.phoneHref}>{shared.phone}</a><br /><a href={`mailto:${shared.email}`}>{shared.email}</a></p>
