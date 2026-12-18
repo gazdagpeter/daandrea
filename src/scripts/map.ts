@@ -17,6 +17,8 @@ const C = { bg: '#141210', park: '#181b15', road: '#2a2521', roadMajor: '#332d28
 async function init(wrap: HTMLElement) {
   const [mod] = await Promise.all([import('maplibre-gl'), import('maplibre-gl/dist/maplibre-gl.css')]);
   const maplibregl = ((mod as any).Map ? mod : (mod as any).default) as typeof import('maplibre-gl');
+  // the worker ships as a self-contained file in public/ (copied from maplibre-gl/dist, keep in step with the package version)
+  maplibregl.setWorkerUrl(new URL(wrap.dataset.worker!, location.href).href);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const center = shared.lngLat;
 
@@ -31,7 +33,9 @@ async function init(wrap: HTMLElement) {
     style: {
       version: 8,
       sources: {
-        omt: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
+        // self-hosted OpenMapTiles z14 tiles for the few hundred metres around the restaurant (from OpenFreeMap):
+        // no third-party request at runtime, and it also works inside the sandboxed preview
+        omt: { type: 'vector', tiles: [new URL(wrap.dataset.tiles!, location.href).href.replace(/%7B/g, '{').replace(/%7D/g, '}')], minzoom: 14, maxzoom: 14, bounds: [17.0728, 48.1368, 17.1166, 48.1660] },
         home: { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [shared.footprint as unknown as [number, number][]] } } },
       },
       layers: [
