@@ -1,19 +1,31 @@
 // Small UI behaviours that work everywhere (desktop + mobile), no animation library needed.
 
 const header = document.querySelector<HTMLElement>('[data-header]');
-// Header: hidden while scrolling down, slides back in as soon as the visitor scrolls up
+// Header: hidden while scrolling down, slides back in as soon as the visitor scrolls up,
+// and slides away again after 2 s if it is not used (no hover, focus or open mobile nav)
 let lastY = window.scrollY;
+let idle: number | undefined;
+const inUse = () => !!header && (header.matches(':hover') || header.contains(document.activeElement) || header.classList.contains('nav-open'));
+const armIdle = () => {
+  clearTimeout(idle);
+  idle = window.setTimeout(() => {
+    if (window.scrollY > 140 && !inUse()) header?.classList.add('is-hidden');
+    else if (inUse()) armIdle();
+  }, 2000);
+};
 const onScroll = () => {
   const y = window.scrollY;
   header?.classList.toggle('is-solid', y > 40);
   if (Math.abs(y - lastY) > 6) {
     const hide = y > lastY && y > 140 && !header?.classList.contains('nav-open');
     header?.classList.toggle('is-hidden', hide);
+    if (hide) clearTimeout(idle); else armIdle();
     lastY = y;
   }
 };
 onScroll();
-header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+header?.addEventListener('focusin', () => { header.classList.remove('is-hidden'); armIdle(); });
+header?.addEventListener('mouseleave', armIdle);
 window.addEventListener('scroll', onScroll, { passive: true });
 
 // Mobile nav

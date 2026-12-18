@@ -64,26 +64,34 @@ async function init() {
     const geo = () => {
       const s = rooms.getBoundingClientRect(), m = media.getBoundingClientRect();
       const hiddenAbove = Math.max(0, s.height - innerHeight); // part of the block above the screen while pinned
-      const top = Math.max(0, hiddenAbove + photoTop() - (m.top - s.top));
+      const top = hiddenAbove + photoTop() - (m.top - s.top); // may be negative: the photo then grows upwards
       return { top, left: s.left - m.left, right: m.right - s.right, bottom: m.bottom - s.bottom };
     };
+    const px = (el: Element, prop: string) => parseFloat(getComputedStyle(el).getPropertyValue(prop)) || 0;
     const left = () => {
       const s = rooms.getBoundingClientRect();
       const t = $('[data-rooms-title]').getBoundingClientRect();
       const tabs = $('.room-tabs').getBoundingClientRect();
       const pager = $('.room-pager').getBoundingClientRect();
       const blockTop = Math.min(0, innerHeight - s.height); // block top on screen while pinned
-      const edge = Math.max(40, innerHeight * 0.055);        // same breathing room above the title and below the pager
+      const edge = Math.max(32, innerHeight * 0.055);        // same breathing room above the title and below the pager
       const topGap = photoTop() + edge;
-      const gap = Math.max(40, innerHeight * 0.055);
+      const gap = Math.max(32, innerHeight * 0.05);
       const restH = pager.bottom - tabs.top;
-      // scale the title so title + list + text + pager all fit on screen (never above 0.6)
-      const sc = Math.max(0.34, Math.min(0.6, (innerHeight - edge - topGap - gap - restH) / t.height));
-      const ty = topGap - (blockTop + t.top - s.top);
-      const titleBottom = topGap + t.height * sc;
-      let dy = titleBottom + gap - (blockTop + tabs.top - s.top);
-      dy = Math.min(dy, innerHeight - edge - (blockTop + pager.bottom - s.top));
-      return { sc, ty, dy: Math.max(0, dy) };
+      // state 2: the three room names get smaller with tighter rows (transform only, no reflow),
+      // the text and pager close up under them
+      const LS = 0.72;
+      const listH = tabs.height;
+      const restH2 = restH - listH * (1 - LS);
+      // scale the title (only scaled, so the line breaks stay) so everything fits on screen, never above 0.6
+      const sc = Math.max(0.3, Math.min(0.6, (innerHeight - edge - topGap - gap - restH2) / t.height));
+      // centre the left column between the photo's top and bottom edge, so the margin above the title equals the one under the pager
+      const contentH = t.height * sc + gap + restH2;
+      const titleTop = photoTop() + Math.max(24, (innerHeight - photoTop() - contentH) / 2);
+      const ty = titleTop - (blockTop + t.top - s.top);
+      const titleBottom = titleTop + t.height * sc;
+      const dy = titleBottom + gap - (blockTop + tabs.top - s.top);
+      return { sc, ty, dy, lift: listH * (1 - LS), LS };
     };
     scene(rooms)
       .eventCallback('onUpdate', function (this: gsap.core.Timeline) { rooms.classList.toggle('is-open', this.progress() > 0.35); })
@@ -94,7 +102,8 @@ async function init() {
       // left column: the title shrinks (same line breaks, it is only scaled) and comes fully into view,
       // the room list, text and pager move down under it
       .to('[data-rooms-title]', { scale: () => left().sc, y: () => left().ty, transformOrigin: '0% 0%', duration: 1 }, 0)
-      .to('[data-rooms-rest]', { y: () => left().dy, duration: 1 }, 0);
+      .to('.room-tabs', { y: () => left().dy, scale: () => left().LS, transformOrigin: '0% 0%', duration: 1 }, 0)
+      .to('.room-text, .room-pager', { y: () => left().dy - left().lift, duration: 1 }, 0);
 
     /* INSTAGRAM — columns drift apart while scrolling through */
     const ys = [0, -140, 60, -220];
