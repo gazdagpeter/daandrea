@@ -60,10 +60,11 @@ async function init() {
     const rooms = $('[data-rooms]');
     const media = $('[data-room-media]');
     const frame = $('[data-room-frame]');
+    const photoTop = () => Math.round(Math.max(28, innerHeight * 0.04)); // photo's top edge on screen in state 2
     const geo = () => {
       const s = rooms.getBoundingClientRect(), m = media.getBoundingClientRect();
       const hiddenAbove = Math.max(0, s.height - innerHeight); // part of the block above the screen while pinned
-      const top = Math.max(0, hiddenAbove + 96 - (m.top - s.top));
+      const top = Math.max(0, hiddenAbove + photoTop() - (m.top - s.top));
       return { top, left: s.left - m.left, right: m.right - s.right, bottom: m.bottom - s.bottom };
     };
     const left = () => {
@@ -72,21 +73,22 @@ async function init() {
       const tabs = $('.room-tabs').getBoundingClientRect();
       const pager = $('.room-pager').getBoundingClientRect();
       const blockTop = Math.min(0, innerHeight - s.height); // block top on screen while pinned
-      const topGap = Math.max(40, innerHeight * 0.05);
+      const edge = Math.max(40, innerHeight * 0.055);        // same breathing room above the title and below the pager
+      const topGap = photoTop() + edge;
       const gap = Math.max(40, innerHeight * 0.055);
       const restH = pager.bottom - tabs.top;
       // scale the title so title + list + text + pager all fit on screen (never above 0.6)
-      const sc = Math.max(0.34, Math.min(0.6, (innerHeight - 40 - topGap - gap - restH) / t.height));
+      const sc = Math.max(0.34, Math.min(0.6, (innerHeight - edge - topGap - gap - restH) / t.height));
       const ty = topGap - (blockTop + t.top - s.top);
       const titleBottom = topGap + t.height * sc;
       let dy = titleBottom + gap - (blockTop + tabs.top - s.top);
-      dy = Math.min(dy, innerHeight - 32 - (blockTop + pager.bottom - s.top));
+      dy = Math.min(dy, innerHeight - edge - (blockTop + pager.bottom - s.top));
       return { sc, ty, dy: Math.max(0, dy) };
     };
     scene(rooms)
       .eventCallback('onUpdate', function (this: gsap.core.Timeline) { rooms.classList.toggle('is-open', this.progress() > 0.35); })
       .to(frame, { top: () => geo().top, left: () => geo().left, right: () => geo().right, bottom: () => geo().bottom, duration: 1 }, 0)
-      .to('[data-badge]', { y: () => geo().top, duration: 1 }, 0)
+      .to('[data-badge]', { y: () => geo().top + Math.max(0, 60 - photoTop()), duration: 1 }, 0)
       .to('[data-room-shade]', { autoAlpha: 1 }, 0.3)
       .to('[data-room-caption]', { autoAlpha: 0, duration: 0.3 }, 0)
       // left column: the title shrinks (same line breaks, it is only scaled) and comes fully into view,
