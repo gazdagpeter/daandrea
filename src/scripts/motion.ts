@@ -28,7 +28,7 @@ async function init() {
       .to('[data-hero-da]', { xPercent: -40, autoAlpha: 0 }, 0)
       .to('[data-hero-andrea]', { xPercent: 30, autoAlpha: 0 }, 0)
       .to('[data-hero-sub], [data-hero-cta], [data-hero-scroll]', { autoAlpha: 0, y: 30 }, 0)
-      .to('[data-hero-chef]', { left: '27%' }, 0)
+      .to('[data-hero-chef]', { x: () => { const c = $('[data-hero-chef]'); return innerWidth * 0.27 - (c.offsetLeft + c.offsetWidth / 2); } }, 0)
       .fromTo('[data-hero-quote]', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0 }, 0.35)
       .eventCallback('onUpdate', function (this: gsap.core.Timeline) {
         const s = this.progress() > 0.5 ? 1 : 0;
@@ -79,7 +79,7 @@ async function init() {
     /* CONTACT — info panel settles onto a surface card */
     gsap.to('[data-contact-panel]', { '--panel': 1, ease: 'none', scrollTrigger: { trigger: '[data-contact]', start: 'top 60%', end: 'top 10%', scrub: true } });
 
-    return () => gsap.set('[data-hero-chef]', { clearProps: 'left' });
+    return () => gsap.set('[data-hero-chef]', { clearProps: 'x' });
   });
 
   window.addEventListener('load', () => ScrollTrigger.refresh());

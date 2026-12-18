@@ -58,3 +58,19 @@ const selectRoom = (i: number) => {
 };
 tabs.forEach((t, i) => t.addEventListener('click', () => selectRoom(i)));
 document.querySelector('[data-room-next]')?.addEventListener('click', () => selectRoom(current + 1));
+
+// Hero: the chef photo is centred in the gap between "Da" and "Andrea" (desktop layout)
+const hero = document.querySelector<HTMLElement>('[data-hero]');
+const da = document.querySelector<HTMLElement>('[data-hero-da]');
+const an = document.querySelector<HTMLElement>('[data-hero-andrea]');
+const placeChef = () => {
+  if (!hero || !da || !an) return;
+  const chef = hero.querySelector<HTMLElement>('[data-hero-chef]');
+  if (!chef || innerWidth < 1024) { hero.style.removeProperty('--chef-l'); return; }
+  // centre of the gap between the right edge of "Da" and the left edge of "Andrea"
+  const mid = (da.offsetLeft + da.offsetWidth + an.offsetLeft) / 2;
+  hero.style.setProperty('--chef-l', `${mid - chef.offsetWidth / 2}px`);
+};
+placeChef();
+document.fonts?.ready.then(placeChef);
+addEventListener('resize', placeChef);
