@@ -1,8 +1,9 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { content, shared, langs, path, type Lang } from '../i18n/content';
 
 import chef from '../assets/img/hero-chef.jpg';
+import chefWhite from '../assets/img/hero-chef-white.jpg';
 import polievka from '../assets/img/food-polievka.jpg';
 import diavola from '../assets/img/food-pizza-diavola.jpg';
 import dezert from '../assets/img/food-dezert.jpg';
@@ -33,6 +34,8 @@ const igCols = [
   [{ img: bar, ratio: '4/5' }],
 ];
 const arrow = '→';
+// Full-size textures for the WebGL ripple reveal (desktop only, loaded lazily by ripple.ts)
+const [texA, texB] = await Promise.all([getImage({ src: chef, width: 1284, format: 'webp' }), getImage({ src: chefWhite, width: 1284, format: 'webp' })]);
 ---
 
 <header class="site-header" data-header>
@@ -57,7 +60,7 @@ const arrow = '→';
   <!-- HERO: state 1 = centered chef + split title; state 2 = chef's message as a big quote -->
   <section class="hero grain pin-block" id="top" data-hero>
     <div class="hero-stage">
-      <div class="hero-chef" data-hero-chef>
+      <div class="hero-chef" data-hero-chef data-ripple-a={texA.src} data-ripple-b={texB.src}>
         <Image src={chef} alt="Andrea Ena" widths={[640, 960, 1284]} sizes="(max-width: 1023px) 100vw, 52vw" loading="eager" fetchpriority="high" />
       </div>
       <h1 class="display d-xxl hero-da" data-hero-da>Da</h1>
@@ -290,4 +293,5 @@ const arrow = '→';
   import '../scripts/ui';
   import '../scripts/motion';
   import '../scripts/map';
+  import '../scripts/ripple';
 </script>
