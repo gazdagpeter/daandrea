@@ -39,6 +39,16 @@ async function init() {
         dispatchEvent(new CustomEvent('hero-swap', { detail: swap }));
       });
 
+    /* BANNER — opens up on scroll: a thin line draws out from the centre, then the band unfolds */
+    const banner = $('[data-banner]');
+    banner.style.clipPath = 'inset(var(--by, 0%) var(--bx, 0%))';
+    gsap.set(banner, { '--bx': '50%', '--by': '49.5%' });
+    gsap.set(banner.children, { autoAlpha: 0, y: 14 });
+    gsap.timeline({ scrollTrigger: { trigger: banner, start: 'top 95%', end: 'top 45%', scrub: 0.6 } })
+      .to(banner, { '--bx': '0%', ease: 'power2.inOut', duration: 0.45 })
+      .to(banner, { '--by': '0%', ease: 'power3.out', duration: 0.55 })
+      .to(banner.children, { autoAlpha: 1, y: 0, stagger: 0.08, duration: 0.4 }, 0.62);
+
     /* MENU — state 2: big dish photo wipes in from the left, title joins the list */
     const menu = $('[data-menu]');
     const h2 = menu.querySelector<HTMLElement>('[data-menu-head] h2')!;
@@ -83,7 +93,7 @@ async function init() {
     /* CONTACT — info panel settles onto a surface card */
     gsap.to('[data-contact-panel]', { '--panel': 1, ease: 'none', scrollTrigger: { trigger: '[data-contact]', start: 'top 60%', end: 'top 10%', scrub: true } });
 
-    return () => gsap.set('[data-hero-chef]', { clearProps: 'x' });
+    return () => { gsap.set('[data-hero-chef]', { clearProps: 'x' }); banner.style.clipPath = ''; };
   });
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
